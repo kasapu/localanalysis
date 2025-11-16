@@ -1,0 +1,115 @@
+# Local Search Intelligence Agent Configuration
+# ==============================================
+
+# TIER SELECTION
+# Options: "free", "budget", "premium"
+tier: "free"
+
+# BUDGET SETTINGS
+budget_limit: 0  # Monthly $ limit (0 for free tier)
+cost_tracking_enabled: true
+
+# LOCATION SETTINGS
+default_location:
+  neighborhood: "Glennross"
+  city: "Columbus"
+  state: "Ohio"
+  zip_code: "43214"
+  country: "US"
+
+# DATA SOURCE CONFIGURATION
+# Enable/disable specific sources
+sources:
+  # ===== FREE TIER =====
+  google_trends:
+    enabled: true
+    rate_limit: 10  # requests per minute
+    cost: 0
+
+  reddit:
+    enabled: true
+    rate_limit: 60  # requests per minute (Reddit API limit)
+    cost: 0
+    subreddits:
+      - "Columbus"
+      - "ColumbusOH"
+      - "Ohio"
+    max_posts: 100
+
+  google_autocomplete:
+    enabled: true
+    rate_limit: 20  # requests per minute
+    cost: 0
+    max_variations: 1000
+
+  google_maps_places:
+    enabled: true
+    rate_limit: 10  # requests per minute
+    cost: 0
+    free_tier_limit: 28000  # monthly requests
+    api_key: ""  # Add your free Google Maps API key here
+
+  also_asked:
+    enabled: false  # Implement if needed
+    cost: 0
+
+  # ===== BUDGET TIER ($20/month) =====
+  serpapi:
+    enabled: false
+    rate_limit: 5
+    cost_per_search: 0.0058  # ~$29/5000 = $0.0058
+    api_key: ""
+
+  dataforseo:
+    enabled: false
+    rate_limit: 10
+    cost_per_keyword: 0.0006  # Pay-as-you-go
+    api_key: ""
+    api_password: ""
+
+  # ===== PREMIUM TIER ($100+/month) =====
+  semrush:
+    enabled: false
+    api_key: ""
+
+  ahrefs:
+    enabled: false
+    api_key: ""
+
+# ANALYSIS SETTINGS
+analysis:
+  min_search_volume: 10  # Minimum relative volume to include
+  top_keywords_count: 100
+  top_questions_count: 50
+  confidence_threshold: 0.3  # 0-1 scale
+
+  # Search intent categories
+  intent_categories:
+    - "informational"
+    - "commercial"
+    - "transactional"
+    - "local"
+    - "navigational"
+
+# CACHING
+cache:
+  enabled: true
+  ttl_hours: 24  # Time to live for cached data
+  database: "cache/search_intelligence.db"
+
+# OUTPUT SETTINGS
+output:
+  formats:
+    - "json"
+    - "csv"
+    - "html"
+  export_dir: "exports"
+  report_dir: "reports"
+  include_timestamps: true
+  include_data_sources: true
+  include_confidence_scores: true
+
+# LOGGING
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/agent.log"

@@ -1,0 +1,63 @@
+# Local Search Intelligence Agent - Dependencies
+# ================================================
+
+# ===== CORE DEPENDENCIES =====
+pyyaml>=6.0.1
+aiohttp>=3.9.0
+asyncio>=3.4.3
+python-dotenv>=1.0.0
+
+# ===== FREE DATA SOURCES =====
+# Google Trends
+pytrends>=4.9.2
+
+# Reddit API
+praw>=7.7.1
+
+# Web Scraping (for autocomplete, etc.)
+beautifulsoup4>=4.12.2
+lxml>=4.9.3
+playwright>=1.40.0  # For JavaScript-heavy scraping
+requests>=2.31.0
+
+# Geocoding (Free)
+geopy>=2.4.1
+
+# ===== BUDGET/PREMIUM DATA SOURCES (Optional) =====
+# Uncomment if using paid tier
+# google-search-results>=2.4.2  # SerpAPI
+# dataforseo-client>=1.0.0
+
+# ===== DATA PROCESSING =====
+pandas>=2.1.4
+numpy>=1.26.2
+
+# Natural Language Processing
+nltk>=3.8.1
+spacy>=3.7.2  # For intent classification
+textblob>=0.17.1  # Sentiment analysis
+
+# ===== DATABASE & CACHING =====
+sqlalchemy>=2.0.23
+aiosqlite>=0.19.0
+
+# ===== REPORTING =====
+jinja2>=3.1.2  # HTML templates
+openpyxl>=3.1.2  # Excel export
+plotly>=5.18.0  # Interactive charts
+matplotlib>=3.8.2
+seaborn>=0.13.0
+
+# ===== UTILITIES =====
+python-dateutil>=2.8.2
+tqdm>=4.66.1  # Progress bars
+colorama>=0.4.6  # Colored terminal output
+tabulate>=0.9.0  # Pretty tables
+
+# ===== RATE LIMITING =====
+ratelimit>=2.2.1
+backoff>=2.2.1  # Exponential backoff for retries
+
+# ===== OPTIONAL ENHANCEMENTS =====
+# fastapi>=0.108.0  # If building API wrapper
+# uvicorn>=0.25.0  # ASGI server
